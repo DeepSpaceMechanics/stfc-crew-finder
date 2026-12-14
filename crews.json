@@ -1,0 +1,823 @@
+{
+  "version": "1.1.0",
+  "updated": "2026-12-14",
+  "crews": [
+    {
+      "id": "pmc-hostiles",
+      "name": "PMC — Standard Hostile Grinding",
+      "category": "Hostile Grinding",
+      "shipClass": "All Combat Hulls",
+      "opsMin": 15,
+      "badge": "Best All-Rounder",
+      "metaBridge": "Christopher Pike (C) + Moreau + Chen",
+      "f2pBridge": "Cadet Uhura (C) + Cadet McCoy + Chen (or Instructor Spock)",
+      "swaps": [
+        {
+          "missing": "Christopher Pike",
+          "replacement": "Cadet Uhura (C) or Jean-Luc Picard (C)",
+          "note": "Cadet Uhura reduces hostile damage directly; Picard boosts Chen/Moreau officer triggers."
+        },
+        {
+          "missing": "Moreau",
+          "replacement": "T'Laan (vs. Kinetic) or Cadet McCoy",
+          "note": "Use T'Laan instead of Chen against Interceptor/Swarm kinetic weapons."
+        },
+        {
+          "missing": "Chen",
+          "replacement": "T'Laan (Kinetic) or Tl'aq / Yuki",
+          "note": "Chen reduces Energy weapon damage (Explorers/Battleships); T'Laan reduces Kinetic (Interceptors/Swarm)."
+        }
+      ],
+      "belowDeck": "Hugh Culber, Tom Paris, Mariner, Boimler (stack Defense/Health for survivability)",
+      "stackStat": "Defense / Health",
+      "bestShips": [
+        {
+          "name": "U.S.S. Saladin",
+          "id": "uss-saladin"
+        },
+        {
+          "name": "U.S.S. Enterprise",
+          "id": "uss-enterprise"
+        },
+        {
+          "name": "Augur",
+          "id": "augur"
+        }
+      ],
+      "tip": "Swap Chen for T'Laan whenever grinding Swarm or heavy Kinetic Interceptors. Against Energy hostiles (Explorers/Battleships), Pike + Moreau + Chen hits the mitigation cap fast."
+    },
+    {
+      "id": "snw-triangle-hostiles",
+      "name": "SNW Combat Triangle Hostile Crew",
+      "category": "Hostile Grinding",
+      "shipClass": "Explorer / Interceptor / Battleship",
+      "opsMin": 28,
+      "badge": "High-Level FKR & Freebooters",
+      "metaBridge": "SNW Pike (C) + SNW Spock / Ortegas / Una + Hemmer (or Pelia)",
+      "f2pBridge": "Christopher Pike (C) + Moreau + Chen (or T'Laan)",
+      "swaps": [
+        {
+          "missing": "SNW Pike",
+          "replacement": "Christopher Pike (C) or Jean-Luc Picard (C)",
+          "note": "Standard Pike still multiplies the matching SNW triangle officer's mitigation bonus."
+        },
+        {
+          "missing": "SNW Spock / Ortegas / Una",
+          "replacement": "Moreau + Chen / T'Laan",
+          "note": "Match SNW Spock to Explorer (vs. Interceptor), SNW Ortegas to Interceptor (vs. Battleship), SNW Una to Battleship (vs. Explorer)."
+        },
+        {
+          "missing": "Hemmer / Pelia",
+          "replacement": "Khan or Beverly Crusher",
+          "note": "Adds crit scaling or hull-based shield regeneration when punching up 10+ levels."
+        }
+      ],
+      "belowDeck": "Hugh Culber, Chapel, Tendi, Rutherford (stack Health/Defense)",
+      "stackStat": "Defense / Health",
+      "bestShips": [
+        {
+          "name": "U.S.S. Enterprise",
+          "id": "uss-enterprise"
+        },
+        {
+          "name": "D4 Class",
+          "id": "d4-class"
+        },
+        {
+          "name": "U.S.S. Vengeance",
+          "id": "uss-vengeance"
+        }
+      ],
+      "tip": "Match your ship class to the Combat Triangle (Explorer > Interceptor > Battleship > Explorer) so your SNW bridge officer's Apex/mitigation trigger fires at full strength."
+    },
+    {
+      "id": "janeway-emh-hostiles",
+      "name": "Voyager / Delta & Isolytic Hostiles",
+      "category": "Hostile Grinding",
+      "shipClass": "Explorer / Specialty",
+      "opsMin": 34,
+      "badge": "Delta & High-Mitigation Hostiles",
+      "metaBridge": "Kathryn Janeway (C) + The Doctor (EMH) + Torres (or Annika Seven)",
+      "f2pBridge": "Christopher Pike (C) + Beverly Crusher + Chen",
+      "swaps": [
+        {
+          "missing": "Kathryn Janeway",
+          "replacement": "Jean-Luc Picard (C) or Christopher Pike (C)",
+          "note": "Picard boosts officer triggers; Pike pairs well if using Moreau/Chen."
+        },
+        {
+          "missing": "The Doctor (EMH)",
+          "replacement": "Beverly Crusher or T'Laan / Chen",
+          "note": "Beverly restores shields based on crew Health every round."
+        },
+        {
+          "missing": "B'Elanna Torres",
+          "replacement": "Khan or Lorca",
+          "note": "Supplies Hull Breach or ramping crit damage to break high-armor targets."
+        }
+      ],
+      "belowDeck": "Tom Paris (essential crit reduction), Hugh Culber, Neelix",
+      "stackStat": "Health / Attack",
+      "bestShips": [
+        {
+          "name": "U.S.S. Voyager",
+          "id": "uss-voyager"
+        },
+        {
+          "name": "U.S.S. Enterprise-A",
+          "id": "uss-enterprise-a"
+        }
+      ],
+      "tip": "Always slot Tom Paris below deck when using Janeway + Doctor against Species 8472 or Hirogen hostiles to blunt enemy critical hits."
+    },
+    {
+      "id": "polaron-solo-squadrons-ep2",
+      "name": "FKR Polaron Solo Squadrons (Episode 2)",
+      "category": "Specialty Loops",
+      "shipClass": "FKR & U.S.S. Vengeance Only",
+      "opsMin": 51,
+      "badge": "Ep 2 Zero Sum",
+      "metaBridge": "Planetfall Una (C) + Planetfall M'Benga + Planetfall Ush'Yn",
+      "f2pBridge": "Planetfall Kirk (C) + Planetfall Uhura + Planetfall Ush'Yn (Free BP Unlock)",
+      "swaps": [
+        {
+          "missing": "Planetfall Una",
+          "replacement": "Planetfall Kirk (C) or Jean-Luc Picard (C)",
+          "note": "Una gives up to 1,000,000 Polaron Mitigation with synergy; slot Planetfall Ush'Yn below deck if using another captain."
+        },
+        {
+          "missing": "Planetfall M'Benga",
+          "replacement": "Planetfall Scotty or Planetfall Uhura",
+          "note": "Earn free M'Benga shards by upgrading Polaron Squadron Command (Levels 7, 16, 26, 33, 40 during Ep 2)."
+        },
+        {
+          "missing": "Planetfall Ush'Yn",
+          "replacement": "Planetfall Ortegas or Beverly Crusher",
+          "note": "Ush'Yn is a full free unlock at the final milestone of the Zero Sum Battle Pass."
+        }
+      ],
+      "belowDeck": "Planetfall Ush'Yn (up to +1.5M Polaron Mitigation), Tom Paris, Hugh Culber — NEVER slot Dajash Tolra, Chang, or Toli!",
+      "stackStat": "Health",
+      "bestShips": [
+        {
+          "name": "U.S.S. Enterprise-A",
+          "id": "uss-enterprise-a"
+        },
+        {
+          "name": "U.S.S. Vengeance",
+          "id": "uss-vengeance"
+        },
+        {
+          "name": "U.S.S. Enterprise-D",
+          "id": "uss-enterprise-d"
+        }
+      ],
+      "tip": "CRITICAL WARNING: Polaron Solo Squadrons have 'Bane of the Enemy', which instantly destroys any ship carrying Dajash Tolra, Chang, or Toli on hit. Strip them off all 3 ships before launching!"
+    },
+    {
+      "id": "polaron-infusion-crew",
+      "name": "Polaron & Infusion FKR Hostiles (Outbreak)",
+      "category": "Specialty Loops",
+      "shipClass": "FKR & U.S.S. Vengeance Only",
+      "opsMin": 50,
+      "badge": "Episode 1 & 2 Polaron",
+      "metaBridge": "Planetfall Kirk (C) + Planetfall Ortegas + Planetfall Scotty (or Sam Kirk + PF Uhura)",
+      "f2pBridge": "Pike (C) + Sam Kirk + Planetfall Uhura (or E-Picard + Garrett + PF Uhura for loot)",
+      "swaps": [
+        {
+          "missing": "Planetfall Kirk",
+          "replacement": "Christopher Pike (C) or TNG Picard (C) + Geordi/Troi/Riker",
+          "note": "Pair TNG Geordi (vs. Klingon), Troi (vs. Romulan), or Riker (vs. Fed) with Planetfall Uhura."
+        },
+        {
+          "missing": "Planetfall Ortegas / Scotty",
+          "replacement": "Sam Kirk + Planetfall Uhura (with Infusion Modulator)",
+          "note": "Uhura supplies Infusion Capacitors on bridge or +100% to +500% Polaron Ions below deck."
+        },
+        {
+          "missing": "Planetfall Uhura",
+          "replacement": "Beverly Crusher + Moreau (with Polaron Modulator)",
+          "note": "Rely on Forbidden Tech Infusion Capacitors while sustaining shields."
+        }
+      ],
+      "belowDeck": "Planetfall Uhura (+100%–500% Polaron Ions if not on bridge), Tom Paris, Hugh Culber",
+      "stackStat": "Health",
+      "bestShips": [
+        {
+          "name": "U.S.S. Vengeance",
+          "id": "uss-vengeance"
+        },
+        {
+          "name": "U.S.S. Enterprise-A",
+          "id": "uss-enterprise-a"
+        },
+        {
+          "name": "U.S.S. Enterprise-D",
+          "id": "uss-enterprise-d"
+        }
+      ],
+      "tip": "FKR warships and U.S.S. Vengeance only! Check your Capacitor conversion and Round-1 Hyperthermic Decay stacks in the Polaron & Infusion Calculator."
+    },
+    {
+      "id": "aggregation-dauntless-crew",
+      "name": "Aggregation & U.S.S. Dauntless Crew",
+      "category": "Specialty Loops",
+      "shipClass": "Explorer / Dauntless",
+      "opsMin": 45,
+      "badge": "Hyperthermic Decay Counter",
+      "metaBridge": "Jean-Luc Picard (C) + Beverly Crusher + Data (or Elnor / Hugh)",
+      "f2pBridge": "Christopher Pike (C) + Moreau + Chen (or T'Laan)",
+      "swaps": [
+        {
+          "missing": "Beverly Crusher",
+          "replacement": "Moreau or Spock (with Kirk)",
+          "note": "Sustains shields across multi-kill Seek & Destroy auto-grinds."
+        },
+        {
+          "missing": "Data / Elnor",
+          "replacement": "Khan or Lorca",
+          "note": "Shortens combat rounds so Hyperthermic Decay stacks less hull melt per fight."
+        },
+        {
+          "missing": "Jean-Luc Picard",
+          "replacement": "Christopher Pike (C)",
+          "note": "Reliable fallback captain for multi-target hostile chains."
+        }
+      ],
+      "belowDeck": "Tom Paris, Hugh Culber, Mariner, Chapel (stack Health)",
+      "stackStat": "Health",
+      "bestShips": [
+        {
+          "name": "NX-01-A Dauntless",
+          "id": "nx-01-a-dauntless"
+        },
+        {
+          "name": "U.S.S. Relativity",
+          "id": "uss-relativity"
+        }
+      ],
+      "tip": "Shorter fights mean fewer rounds of Hyperthermic Decay—stack high-damage bridge officers and check your net decay in the Aggregation & Dauntless Planner."
+    },
+    {
+      "id": "borg-talios-crew",
+      "name": "Borg Probes & Vi'dar Talios Crew",
+      "category": "Specialty Loops",
+      "shipClass": "Interceptor / Vi'dar",
+      "opsMin": 25,
+      "badge": "Inert Nanoprobes Loop",
+      "metaBridge": "7 of 11 (C) + 8 of 11 + 9 of 11 (or Picard / Beverly / Chen)",
+      "f2pBridge": "Christopher Pike (C) + Moreau + T'Laan (or Cadet Uhura + Cadet McCoy + T'Laan)",
+      "swaps": [
+        {
+          "missing": "7 / 8 / 9 of 11",
+          "replacement": "Pike (C) + Moreau + T'Laan",
+          "note": "Standard Borg probes deal heavy kinetic damage, making T'Laan a strong F2P substitute."
+        },
+        {
+          "missing": "Christopher Pike",
+          "replacement": "Cadet Uhura (C) or Jean-Luc Picard (C)",
+          "note": "Works cleanly for Ops 25–34 Vi'dar grinding before Talios unlocks."
+        },
+        {
+          "missing": "7 of 11 (Loot Bonus)",
+          "replacement": "5 of 11 (C) + Pike + T'Laan",
+          "note": "5 of 11 boosts Nanoprobe cargo loot per kill once your hull survives comfortably."
+        }
+      ],
+      "belowDeck": "Hugh Culber, Tom Paris, 10 of 11 (for cargo/warp)",
+      "stackStat": "Defense / Attack",
+      "bestShips": [
+        {
+          "name": "Vi'dar",
+          "id": "vidar"
+        },
+        {
+          "name": "Vi'dar Talios",
+          "id": "vidar-talios"
+        }
+      ],
+      "tip": "Once your Vi'dar or Talios easily survives a full cargo hold of Borg probes, swap 5 of 11 into the Captain seat to fill your cargo in half the kills."
+    },
+    {
+      "id": "swarm-franklin-crew",
+      "name": "Swarm & Franklin-A Daily Crew",
+      "category": "Specialty Loops",
+      "shipClass": "Interceptor / Franklin",
+      "opsMin": 17,
+      "badge": "Frequency Modulators",
+      "metaBridge": "Jaylah (C) + Pike + T'Laan (or Picard + Beverly + T'Laan)",
+      "f2pBridge": "Christopher Pike (C) + Moreau + T'Laan (or Cadet Uhura + Cadet McCoy + T'Laan)",
+      "swaps": [
+        {
+          "missing": "Jaylah",
+          "replacement": "Christopher Pike (C) or Jean-Luc Picard (C)",
+          "note": "Jaylah adds extra Swarm damage & loot; Pike/Picard supercharges T'Laan's kinetic mitigation."
+        },
+        {
+          "missing": "Christopher Pike",
+          "replacement": "Cadet Uhura (C) or Kirk + Spock",
+          "note": "Cadet Uhura + Cadet McCoy + T'Laan is the classic early-game Swarm survival trio."
+        },
+        {
+          "missing": "Beverly Crusher",
+          "replacement": "Moreau",
+          "note": "Lowers Swarm accuracy so T'Laan's mitigation holds through 50+ kills."
+        }
+      ],
+      "belowDeck": "Tom Paris, Hugh Culber, Boimler",
+      "stackStat": "Defense",
+      "bestShips": [
+        {
+          "name": "U.S.S. Franklin",
+          "id": "uss-franklin"
+        },
+        {
+          "name": "U.S.S. Franklin-A",
+          "id": "uss-franklin-a"
+        }
+      ],
+      "tip": "Never use Chen against Swarm—Swarm clusters fire Kinetic weapons, so T'Laan is mandatory."
+    },
+    {
+      "id": "sisko-miles-armada",
+      "name": "Sisko Crit & Double-Shot Armada Crew",
+      "category": "Armadas & Solo Armadas",
+      "shipClass": "All Combat Hulls",
+      "opsMin": 35,
+      "badge": "Top Group & Solo Armada",
+      "metaBridge": "Benjamin Sisko (C) + Miles O'Brien + Khan (or Six of Eleven)",
+      "f2pBridge": "Kirk (C) + Spock + Khan (or Riker + Kirk + Spock)",
+      "swaps": [
+        {
+          "missing": "Benjamin Sisko",
+          "replacement": "William T. Riker (C) or Jean-Luc Picard (C)",
+          "note": "Sisko stacks cumulative armada crit chance and mitigation; Riker scales cumulative weapon damage."
+        },
+        {
+          "missing": "Miles O'Brien",
+          "replacement": "Lorca (Hull Breach) or Six of Eleven",
+          "note": "Miles gives a chance to double weapon shots for 3 rounds; Lorca boosts everyone's crit damage via Hull Breach."
+        },
+        {
+          "missing": "Khan",
+          "replacement": "Gorkon (Hull Breach) or Changeling Kira",
+          "note": "Khan ramps crit chance every time the armada hits your ship."
+        }
+      ],
+      "belowDeck": "Tom Paris, Hugh Culber, Dajash Tolra (loot), Toli (mitigation strip)",
+      "stackStat": "Health (for Sisko) / Attack",
+      "bestShips": [
+        {
+          "name": "U.S.S. Enterprise",
+          "id": "uss-enterprise"
+        },
+        {
+          "name": "U.S.S. Defiant",
+          "id": "uss-defiant"
+        },
+        {
+          "name": "U.S.S. Vengeance",
+          "id": "uss-vengeance"
+        }
+      ],
+      "tip": "Load your highest Health officers below deck when Sisko is Captain—his Captain Maneuver scales Armor, Shield Deflection, and Dodge directly off crew Health."
+    },
+    {
+      "id": "picard-bev-armada",
+      "name": "Picard & Beverly Survivability Armada Crew",
+      "category": "Armadas & Solo Armadas",
+      "shipClass": "All Combat Hulls",
+      "opsMin": 30,
+      "badge": "High-Survivability Anchor",
+      "metaBridge": "Jean-Luc Picard (C) + Beverly Crusher + Khan (or Lorca / Six of Eleven)",
+      "f2pBridge": "Kirk (C) + Spock + Bones (or Khan)",
+      "swaps": [
+        {
+          "missing": "Jean-Luc Picard",
+          "replacement": "Kirk (C) or Benjamin Sisko (C)",
+          "note": "Picard boosts Beverly's mitigation and crit damage; Kirk + Spock is the classic Morale shield-regen backup."
+        },
+        {
+          "missing": "Beverly Crusher",
+          "replacement": "Spock (paired with Kirk)",
+          "note": "Beverly restores shields via crew Health and boosts mitigation via crew Defense."
+        },
+        {
+          "missing": "Six of Eleven",
+          "replacement": "Khan or Lorca",
+          "note": "Six of Eleven pierces armada mitigation using Attack; Khan/Lorca works on every hull."
+        }
+      ],
+      "belowDeck": "Tom Paris, Hugh Culber, Mariner, Boimler (stack Health & Defense)",
+      "stackStat": "Health & Defense",
+      "bestShips": [
+        {
+          "name": "U.S.S. Enterprise",
+          "id": "uss-enterprise"
+        },
+        {
+          "name": "Augur",
+          "id": "augur"
+        },
+        {
+          "name": "U.S.S. Titan-A",
+          "id": "uss-titan-a"
+        }
+      ],
+      "tip": "Ideal for your second or third ship in a Solo Armada fleet when you need that hull to survive all 30+ rounds without popping."
+    },
+    {
+      "id": "bashir-jadzia-solo",
+      "name": "Bashir & Jadzia Solo Armada Striker",
+      "category": "Armadas & Solo Armadas",
+      "shipClass": "Interceptor / Battleship",
+      "opsMin": 38,
+      "badge": "Dominion & Borg Solo Armadas",
+      "metaBridge": "Julian Bashir (C) + Jadzia Dax + Miles O'Brien (or Lorca / Khan)",
+      "f2pBridge": "William T. Riker (C) + Khan + Lorca (or Georgiou)",
+      "swaps": [
+        {
+          "missing": "Julian Bashir",
+          "replacement": "Benjamin Sisko (C) or William T. Riker (C)",
+          "note": "Bashir specializes in Solo Armada crit chance and crit damage."
+        },
+        {
+          "missing": "Jadzia Dax",
+          "replacement": "Six of Eleven or Khan",
+          "note": "Jadzia boosts piercing and weapon damage by crew Health against Solo Armadas."
+        },
+        {
+          "missing": "Miles O'Brien",
+          "replacement": "Lorca or Changeling Kira",
+          "note": "Lorca applies Hull Breach to amplify Bashir's critical hits across all three solo ships."
+        }
+      ],
+      "belowDeck": "Tom Paris, Hugh Culber, Toli (stack Health)",
+      "stackStat": "Health",
+      "bestShips": [
+        {
+          "name": "D4 Class",
+          "id": "d4-class"
+        },
+        {
+          "name": "U.S.S. Defiant",
+          "id": "uss-defiant"
+        },
+        {
+          "name": "Borg Cube",
+          "id": "borg-cube"
+        }
+      ],
+      "tip": "In Solo Armadas, put Hull Breach (Lorca/Gorkon) and Burning (Georgiou/Nero) on your tankier ships so your Bashir + Jadzia striker deals maximum crit damage."
+    },
+    {
+      "id": "kirk-spock-morale",
+      "name": "Kirk & Spock Classic Morale Crew",
+      "category": "Armadas & Solo Armadas",
+      "shipClass": "Explorer / Battleship / Interceptor",
+      "opsMin": 22,
+      "badge": "Accessible Rare/Epic Core",
+      "metaBridge": "Kirk (C) + Spock + Khan (or Lorca / Georgiou)",
+      "f2pBridge": "Kirk (C) + Spock + Bones (or Cadet Kirk + Spock + Bones)",
+      "swaps": [
+        {
+          "missing": "Khan",
+          "replacement": "Bones or Riker",
+          "note": "Bones increases bridge Defense when hit, feeding Spock's shield regen."
+        },
+        {
+          "missing": "Spock",
+          "replacement": "Beverly Crusher or Moreau",
+          "note": "Spock requires Tier 3–4+ to scale his shield restoration effectively."
+        },
+        {
+          "missing": "Kirk",
+          "replacement": "Marcus or Cadet Kirk (early game)",
+          "note": "Kirk's Morale trigger keeps Spock's shield restore active almost every round."
+        }
+      ],
+      "belowDeck": "Stack Defense (for Spock's shield regen) + Tom Paris",
+      "stackStat": "Defense",
+      "bestShips": [
+        {
+          "name": "U.S.S. Enterprise",
+          "id": "uss-enterprise"
+        },
+        {
+          "name": "U.S.S. Saladin",
+          "id": "uss-saladin"
+        },
+        {
+          "name": "Bortas",
+          "id": "bortas"
+        }
+      ],
+      "tip": "Spock restores shields based on total crew Defense—stack high-Defense officers below deck and avoid using this crew on ships that naturally lose shields early."
+    },
+    {
+      "id": "g1-g3-standard-mining",
+      "name": "G1–G3 Ore, Gas & Crystal Mining",
+      "category": "Mining & Utility",
+      "shipClass": "Survey / Specialty",
+      "opsMin": 5,
+      "badge": "Match Captain to Node",
+      "metaBridge": "T'Pring (Gas C) / Stonn (Ore C) / Barot (Crystal C) + the other two",
+      "f2pBridge": "Same trio (Common/Uncommon/Rare officers) — add Cadet Scotty for warp reach",
+      "swaps": [
+        {
+          "missing": "T'Pring",
+          "replacement": "K'Bisch or Helvia",
+          "note": "T'Pring boosts Gas speed and Protected Cargo; swap Captain to Stonn for Ore or Barot for Crystal."
+        },
+        {
+          "missing": "Barot",
+          "replacement": "Helvia or Domitia",
+          "note": "Use Barot as Captain on Crystal nodes and Stonn as Captain on Ore nodes."
+        },
+        {
+          "missing": "Warp Range Shortfall",
+          "replacement": "Cadet Scotty (C) or Grush (C)",
+          "note": "Adds +5 to +10 warp range to reach deeper G3 systems before upgrading warp drives."
+        }
+      ],
+      "belowDeck": "Dupont (Protected Cargo), Tuvok (Protected Cargo), 10 of 11",
+      "stackStat": "Any (Utility)",
+      "bestShips": [
+        {
+          "name": "U.S.S. Antares",
+          "id": "uss-antares"
+        },
+        {
+          "name": "K'Vort",
+          "id": "kvort"
+        },
+        {
+          "name": "Valkis",
+          "id": "valkis"
+        }
+      ],
+      "tip": "Always put the matching resource specialist in the Captain chair (T'Pring for Gas, Stonn for Ore, Barot for Crystal) to activate their Captain Maneuver."
+    },
+    {
+      "id": "g4-g7-unimatrix-mining",
+      "name": "G4–G7 Surveyor & Thermian Mining",
+      "category": "Mining & Utility",
+      "shipClass": "Survey / Specialty",
+      "opsMin": 40,
+      "badge": "Deep Space & Sigma",
+      "metaBridge": "3 of 11 (C) + 4 of 11 + 11 of 11 (Unimatrix Twelve)",
+      "f2pBridge": "T'Pring / Stonn / Barot (matched to node) + Joaquin (Protected Cargo)",
+      "swaps": [
+        {
+          "missing": "3 of 11",
+          "replacement": "T'Pring (Gas C) / Stonn (Ore C) / Barot (Crystal C)",
+          "note": "Unimatrix Twelve gives huge all-around mining speed + protected cargo, while T'Pring/Stonn/Barot is the classic F2P fallback."
+        },
+        {
+          "missing": "4 of 11 / 11 of 11",
+          "replacement": "Joaquin + 1 of 11",
+          "note": "Boosts Protected Cargo so overnight G4–G7 miners stay safe from OPC hits."
+        },
+        {
+          "missing": "Warp Range Shortfall",
+          "replacement": "Grush (C) or Ghrush (C)",
+          "note": "Adds +10 warp range to reach deeper G5/G6 systems."
+        }
+      ],
+      "belowDeck": "Dupont, Tuvok, 10 of 11",
+      "stackStat": "Any (Utility)",
+      "bestShips": [
+        {
+          "name": "U.S.S. Hydra",
+          "id": "uss-hydra"
+        },
+        {
+          "name": "Nova",
+          "id": "nova"
+        },
+        {
+          "name": "Selkie",
+          "id": "selkie"
+        },
+        {
+          "name": "Aphelion",
+          "id": "aphelion"
+        }
+      ],
+      "tip": "Pair this setup with the Galaxy Mining Atlas (Tool #8) to check exact warp thresholds and reset timers before going OPC."
+    },
+    {
+      "id": "latinum-feesha-mining",
+      "name": "Raw & Concentrated Latinum Crew",
+      "category": "Mining & Utility",
+      "shipClass": "Survey / Specialty",
+      "opsMin": 23,
+      "badge": "D'Vor & Feesha Loop",
+      "metaBridge": "Arrock (C) + Quark + 10 of 11 (Max Speed)",
+      "f2pBridge": "Quark (C) + T'Pring + 1 of 11 (or Joaquin (C) + T'Pring + 1 of 11)",
+      "swaps": [
+        {
+          "missing": "Arrock",
+          "replacement": "Quark (C) or Joaquin (C)",
+          "note": "Arrock gives the fastest C-Lat mining speed; Quark/Joaquin maximizes Protected Cargo for AFK runs."
+        },
+        {
+          "missing": "10 of 11",
+          "replacement": "Rom, Cath, or T'Pring",
+          "note": "Keep Ferengi synergy active or slot T'Pring for extra Protected Cargo."
+        },
+        {
+          "missing": "Warning — Avoid Fess",
+          "replacement": "Keep Fess OFF the bridge",
+          "note": "Fess reduces Protected Cargo and exposes your Feesha to OPC hunters."
+        }
+      ],
+      "belowDeck": "Dupont, Tuvok",
+      "stackStat": "Any (Utility)",
+      "bestShips": [
+        {
+          "name": "D'Vor Feesha",
+          "id": "dvor-feesha"
+        },
+        {
+          "name": "Ferengi D'Vor",
+          "id": "dvor"
+        }
+      ],
+      "tip": "Plug your exact mining rate and protected cargo into the Concentrated Latinum Planner for precise OPC reset timers up to Tarna."
+    },
+    {
+      "id": "pvp-strike-team",
+      "name": "PvP & Base / Node Clearing Strike Crew",
+      "category": "PvP & Station Defense",
+      "shipClass": "Interceptor / Battleship / Explorer",
+      "opsMin": 30,
+      "badge": "Arena, TC & PvP",
+      "metaBridge": "Strike Team / Gorkon (C) + Kerla + Honorguard Worf (or Harrison / Lorca)",
+      "f2pBridge": "Kirk (C) + Spock + Khan (or Marcus / Kang / Charvanek triangle)",
+      "swaps": [
+        {
+          "missing": "Strike Team Officers",
+          "replacement": "Gorkon (C) + Kerla + Khan (or Lorca)",
+          "note": "Inflicts early Hull Breach so crits bypass enemy mitigation quickly."
+        },
+        {
+          "missing": "Honorguard Worf",
+          "replacement": "Harrison (shield bypass) or Khan (crit ramp)",
+          "note": "Harrison strips enemy shields on Round 1 for fast 2-round kills."
+        },
+        {
+          "missing": "Gorkon",
+          "replacement": "Lorca (C) or Kirk (C) + Spock + Khan",
+          "note": "Lorca reduces enemy damage while Hull Breach is active."
+        }
+      ],
+      "belowDeck": "Tom Paris, Hugh Culber, Mariner, Boimler (stack Attack/Health)",
+      "stackStat": "Attack / Health",
+      "bestShips": [
+        {
+          "name": "U.S.S. Saladin",
+          "id": "uss-saladin"
+        },
+        {
+          "name": "D4 Class",
+          "id": "d4-class"
+        },
+        {
+          "name": "Augur",
+          "id": "augur"
+        }
+      ],
+      "tip": "In PvP and Territory Capture defense, short 2–3 round burst damage (Hull Breach + Crit + Shield Bypass) outperforms slow sustain crews."
+    }
+  ],
+  "officerSwaps": [
+    {
+      "officer": "Christopher Pike (Epic)",
+      "role": "Multiplies officer combat abilities on the bridge (PMC / PMT core).",
+      "sub1": "Cadet Uhura (C) + Cadet McCoy + Chen / T'Laan",
+      "sub2": "Jean-Luc Picard (C) + Moreau + Chen / T'Laan",
+      "note": "Cadet Uhura + Cadet McCoy + Chen/T'Laan is the gold-standard F2P hostile crew until you unlock Pike or Picard."
+    },
+    {
+      "officer": "Planetfall Una (Epic — Ep 2)",
+      "role": "Adds up to 1,000,000 base Polaron Mitigation & Infusion Capacitors vs. FKR Solo Squadrons.",
+      "sub1": "Planetfall Kirk (C) + Planetfall Uhura + Planetfall Ush'Yn (Free BP)",
+      "sub2": "Jean-Luc Picard (C) + Planetfall M'Benga + Planetfall Ush'Yn (Below Deck)",
+      "note": "Unlock Planetfall Ush'Yn for free at the end of the Zero Sum Battle Pass and earn Planetfall M'Benga shards by upgrading Polaron Squadron Command. Never seat Tolra, Chang, or Toli vs. Squadrons."
+    },
+    {
+      "officer": "Planetfall Kirk (Epic — Ep 1)",
+      "role": "Adds up to 150,000 Infusion Capacitors on FKR ships & U.S.S. Vengeance vs. FKR Hostiles.",
+      "sub1": "Christopher Pike (C) + Sam Kirk + Planetfall Uhura",
+      "sub2": "TNG Picard (C) + TNG Geordi / Troi / Riker + Planetfall Uhura",
+      "note": "Equip the Infusion Modulator Forbidden Tech and pair with Planetfall Uhura (or E-Picard + Garrett + PF Uhura for loot)."
+    },
+    {
+      "officer": "Benjamin Sisko (Epic)",
+      "role": "Cumulative armada crit chance + mitigation scaled from crew Health.",
+      "sub1": "William T. Riker (C) + Khan + Lorca (or Six of Eleven)",
+      "sub2": "Jean-Luc Picard (C) + Beverly Crusher + Khan",
+      "note": "Riker gives cumulative armada weapon damage, while Picard + Beverly keeps your hull alive across 30 rounds."
+    },
+    {
+      "officer": "Jean-Luc Picard (Epic)",
+      "role": "Increases effectiveness of all combat-triggered officer abilities + crit damage.",
+      "sub1": "Christopher Pike (C) (for hostiles) or Kirk (C) (for armadas)",
+      "sub2": "Benjamin Sisko (C) (for armadas)",
+      "note": "Use Pike for normal hostiles and Kirk + Spock for armadas when Picard is locked."
+    },
+    {
+      "officer": "Beverly Crusher (Epic)",
+      "role": "Restores shields via crew Health and boosts mitigation via crew Defense.",
+      "sub1": "Spock (paired with Kirk as Captain)",
+      "sub2": "Moreau (paired with Pike + Chen/T'Laan)",
+      "note": "Kirk + Spock provides reliable Morale shield regen on Explorers, Battleships, and Interceptors."
+    },
+    {
+      "officer": "Kathryn Janeway (Epic)",
+      "role": "Isolytic & Delta Quadrant hostile mitigation / shield sustain.",
+      "sub1": "Christopher Pike (C) + Moreau + Chen (or T'Laan)",
+      "sub2": "Jean-Luc Picard (C) + Beverly Crusher + Chen",
+      "note": "Pair with Tom Paris below deck to reduce incoming critical damage from Delta/Species 8472 hostiles."
+    },
+    {
+      "officer": "Miles O'Brien (Epic)",
+      "role": "Chance to double weapon shots every round against armadas.",
+      "sub1": "Lorca (inflicts Hull Breach so your whole alliance crits harder)",
+      "sub2": "Six of Eleven (pierces armada mitigation by Attack) or Khan",
+      "note": "In group armadas, bringing Hull Breach (Lorca or Gorkon) often adds more total alliance damage than a personal buff."
+    },
+    {
+      "officer": "Julian Bashir & Jadzia Dax (Epics)",
+      "role": "Solo Armada critical hit chance, crit damage, and Health-scaled piercing.",
+      "sub1": "Benjamin Sisko (C) + Khan + Lorca",
+      "sub2": "William T. Riker (C) + Kirk + Spock",
+      "note": "Works cleanly across Borg, Dominion, and Cardassian Solo Armadas without needing DS9 Epics."
+    },
+    {
+      "officer": "3 of 11 / Unimatrix Twelve (Epics)",
+      "role": "All-purpose G4–G7 mining speed + Protected Cargo scaling.",
+      "sub1": "T'Pring (Gas C) / Stonn (Ore C) / Barot (Crystal C) + the other two",
+      "sub2": "Joaquin (C) + T'Pring + 1 of 11 (for maximum Protected Cargo)",
+      "note": "Matching T'Pring, Stonn, or Barot to the specific resource node gives huge F2P mining speed at zero Epic cost."
+    },
+    {
+      "officer": "Arrock (Epic)",
+      "role": "Maximum Raw & Concentrated Latinum mining speed on D'Vor / Feesha.",
+      "sub1": "Quark (C) + T'Pring + 1 of 11",
+      "sub2": "Joaquin (C) + T'Pring + 1 of 11",
+      "note": "Quark and Joaquin protect more Latinum cargo so you don't get hit Over Protected Cargo (OPC). Keep Fess off the bridge."
+    }
+  ],
+  "belowDeck": [
+    {
+      "officer": "Tom Paris",
+      "tier": "Tier 1+",
+      "effect": "Reduces opponent Critical Hit Damage in combat.",
+      "bestFor": "Almost every hostile, Voyager/Delta, and armada crew—essential when your bridge lacks mitigation."
+    },
+    {
+      "officer": "Hugh Culber",
+      "tier": "Tier 1+",
+      "effect": "Increases Critical Hit Chance at the start of combat.",
+      "bestFor": "Hostile grinding, Solo Armadas, and PvP hulls to shorten fights by 1–2 rounds."
+    },
+    {
+      "officer": "Planetfall Ush'Yn (Ep 2)",
+      "tier": "Tier 1+ (Free BP)",
+      "effect": "Increases base Polaron Mitigation on FKR ships & Vengeance vs. all FKR Squadrons (+250K to +1.5M).",
+      "bestFor": "Episode 2 FKR Polaron Solo Squadrons when another officer holds the bridge."
+    },
+    {
+      "officer": "Planetfall Uhura (Ep 1)",
+      "tier": "Tier 1+",
+      "effect": "Increases Polaron Ions gained from Polaron FKR Hostiles (+100% to +500%).",
+      "bestFor": "Farming Polaron FKR hostiles faster once your ship survives without her on the bridge."
+    },
+    {
+      "officer": "Mariner & Boimler",
+      "tier": "Tier 1+",
+      "effect": "Increases base weapon damage / critical damage against hostiles & armadas.",
+      "bestFor": "High-tier ships with 3+ below-deck slots (Enterprise, Augur, Vengeance, G5 hulls)."
+    },
+    {
+      "officer": "Tendi & Rutherford",
+      "tier": "Tier 1+",
+      "effect": "Restores hull health / boosts shield mitigation during combat.",
+      "bestFor": "Longer grinding sessions (Freebooters, Aggregation, Polaron) to reduce repair costs."
+    },
+    {
+      "officer": "Dajash Tolra & Toli",
+      "tier": "Tier 1+ (No Squadrons!)",
+      "effect": "Dajash boosts Armada loot; Toli strips Armada mitigation cumulatively.",
+      "bestFor": "Standard Group & Solo Armadas ONLY. WARNING: Never use against FKR Polaron Solo Squadrons (triggers instant ship destruction!)."
+    },
+    {
+      "officer": "Tuvok & Dupont",
+      "tier": "Tier 1+",
+      "effect": "Increases Protected Cargo capacity on survey ships.",
+      "bestFor": "Overnight G3–G7 mining, Territory Isogen, and Transogen runs."
+    }
+  ]
+}

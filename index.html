@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Space Mechanics — STFC Mobile Crew &amp; F2P Substitute Finder</title>
+  <link rel="stylesheet" href="https://deepspacemechanics.github.io/assets/dsm-shared.css" />
+  <style>
+    :root {
+      --bg-main: #0B0F17;
+      --bg-card: #131A26;
+      --bg-card-hover: #182233;
+      --bg-input: #0E1420;
+      --border: #243044;
+      --text-primary: #E6EDF3;
+      --text-secondary: #94A3B8;
+      --accent-cyan: #56B4D3;
+      --accent-amber: #E5A952;
+      --accent-green: #5CB88A;
+      --accent-red: #E06C75;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      padding: 16px 16px 52px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      color: var(--accent-cyan);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 790px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: rgba(86, 180, 211, 0.16);
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      font-size: 1.22rem;
+      margin-bottom: 6px;
+    }
+
+    .card-sub {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .preset-pill {
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-pill:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .preset-pill.active {
+      background: rgba(86, 180, 211, 0.18);
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.92rem;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .toggle-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-cyan);
+    }
+
+    .crew-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .crew-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease;
+    }
+
+    .crew-card:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .crew-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .cat-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(86, 180, 211, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(86, 180, 211, 0.4);
+    }
+
+    .badge-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(92, 184, 138, 0.14);
+      color: var(--accent-green);
+      border: 1px solid rgba(92, 184, 138, 0.4);
+    }
+
+    .crew-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 4px;
+    }
+
+    .crew-meta {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .bridge-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .bridge-box.f2p {
+      border-left: 3px solid var(--accent-green);
+    }
+
+    .bridge-box.meta {
+      border-left: 3px solid var(--accent-amber);
+    }
+
+    .bridge-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    .bridge-box.meta .bridge-label {
+      color: var(--accent-amber);
+    }
+
+    .bridge-box.f2p .bridge-label {
+      color: var(--accent-green);
+    }
+
+    .bridge-line {
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .swap-details {
+      margin: 10px 0;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+    }
+
+    .swap-details summary {
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      list-style: none;
+    }
+
+    .swap-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .swap-list {
+      list-style: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    .swap-list strong {
+      color: var(--text-primary);
+    }
+
+    .detail-list {
+      list-style: none;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .detail-list strong {
+      color: var(--text-primary);
+    }
+
+    .ship-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .ship-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(229, 169, 82, 0.12);
+      color: var(--accent-amber);
+      border: 1px solid rgba(229, 169, 82, 0.38);
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .ship-chip:hover {
+      background: rgba(229, 169, 82, 0.22);
+    }
+
+    .tip-box {
+      background: var(--bg-input);
+      border-left: 3px solid var(--accent-cyan);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .tip-box.warn {
+      border-left-color: var(--accent-red);
+      color: #F3B6BC;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mini-link {
+      color: var(--accent-cyan);
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .mini-link:hover {
+      text-decoration: underline;
+    }
+
+    .dsm-discord-row {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .dsm-discord-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(86, 180, 211, 0.15);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(86, 180, 211, 0.5);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .dsm-discord-btn:hover {
+      background: rgba(86, 180, 211, 0.26);
+    }
+
+    .swap-result-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .swap-result-card h3 {
+      font-size: 1.08rem;
+      color: var(--accent-amber);
+      margin-bottom: 6px;
+    }
+
+    .bd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .bd-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .bd-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .bd-head strong {
+      color: var(--text-primary);
+      font-size: 0.98rem;
+    }
+
+    .bd-tier {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-green);
+      background: rgba(92, 184, 138, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      margin-top: 28px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .footer-pill:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .footer-pill.kofi {
+      color: var(--accent-amber);
+      border-color: rgba(229, 169, 82, 0.45);
+      background: rgba(229, 169, 82, 0.1);
+    }
+
+    .disclaimer {
+      max-width: 780px;
+      margin: 0 auto;
+      line-height: 1.5;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="dsmNavHost"></div>
+
+    <header>
+      <div class="eyebrow">Star Trek Fleet Command &bull; Zero-Mod Mobile Crew Tool (v1.1 &bull; Ep 2 Updated)</div>
+      <h1>STFC Mobile Crew &amp; F2P Substitute Finder</h1>
+      <p class="lead">
+        Instant Meta + F2P Budget bridge crews, officer-by-officer swaps when you are missing an Epic, and Below-Deck stat stacking rules&mdash;updated for Episode 2 Polaron Solo Squadrons with zero PC mods or account logins.
+      </p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="tab-crews">1. Crew &amp; F2P Substitute Finder</button>
+      <button type="button" class="tab-btn" data-tab="tab-missing">2. "Who Am I Missing?" Quick Swap</button>
+      <button type="button" class="tab-btn" data-tab="tab-below">3. Below-Deck &amp; Stat Stacking</button>
+    </div>
+
+    <!-- TAB 1: CREW & F2P SUBSTITUTE FINDER -->
+    <section id="tab-crews" class="tab-panel active">
+      <div class="card">
+        <h2>Filter Crews by Activity or Missing Officer</h2>
+        <p class="card-sub">Synced with your top-bar <strong>My Ops</strong> level. Type any officer you <strong>don&rsquo;t have</strong> (like <em>Pike</em>, <em>Una</em>, <em>Sisko</em>, <em>Beverly</em>, or <em>Miles</em>) to auto-expand their exact swap options.</p>
+
+        <div class="preset-row" id="presetRow">
+          <button type="button" class="preset-pill active" data-preset="all">All Crews (16)</button>
+          <button type="button" class="preset-pill" data-preset="Hostile Grinding">Hostile Grinding</button>
+          <button type="button" class="preset-pill" data-preset="Armadas & Solo Armadas">Armadas &amp; Solo Armadas</button>
+          <button type="button" class="preset-pill" data-preset="Specialty Loops">Specialty (Polaron/Squadrons/Borg/Swarm)</button>
+          <button type="button" class="preset-pill" data-preset="Mining & Utility">Mining &amp; Utility</button>
+          <button type="button" class="preset-pill" data-preset="PvP & Station Defense">PvP &amp; Defense</button>
+        </div>
+
+        <div class="filter-grid">
+          <div class="field">
+            <label for="shipClassFilter">Ship Class</label>
+            <select id="shipClassFilter">
+              <option value="all">All Ship Classes</option>
+              <option value="Explorer">Explorer</option>
+              <option value="Interceptor">Interceptor</option>
+              <option value="Battleship">Battleship</option>
+              <option value="Survey">Survey / Specialty</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="missingOfficerInput">Missing an Officer? (Auto-Expands Swaps)</label>
+            <input type="text" id="missingOfficerInput" placeholder="e.g., Pike, Una, Sisko, Beverly, Miles..." />
+          </div>
+          <div class="field">
+            <label for="searchCrewInput">Search Loop, Ship or Officer</label>
+            <input type="text" id="searchCrewInput" placeholder="e.g., Squadron, Polaron, Solo Armada, Chen..." />
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label class="toggle-check">
+            <input type="checkbox" id="opsOnlyToggle" />
+            Show only crews unlocked at my Ops level
+          </label>
+          <span id="crewCounter">Showing 16 crew setups</span>
+        </div>
+      </div>
+
+      <div class="crew-grid" id="crewGrid"></div>
+    </section>
+
+    <!-- TAB 2: WHO AM I MISSING? QUICK SWAP -->
+    <section id="tab-missing" class="tab-panel">
+      <div class="card">
+        <h2>"Who Am I Missing?" Instant Officer Replacement</h2>
+        <p class="card-sub">Select an Epic or hard-to-unlock officer you are missing to see their exact role on the bridge and the best F2P / Rare / Uncommon substitutes.</p>
+
+        <div class="field" style="max-width:440px;">
+          <label for="missingSelect">Select Missing Officer</label>
+          <select id="missingSelect"></select>
+        </div>
+
+        <div id="missingResultBox"></div>
+
+        <div class="dsm-discord-row">
+          <button type="button" class="dsm-discord-btn" onclick="copySwapDiscord()">Copy Officer Swap for Discord</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BELOW-DECK & STAT STACKING -->
+    <section id="tab-below" class="tab-panel">
+      <div class="card">
+        <h2>Below-Deck Synergy &amp; Stat-Stacking Guide</h2>
+        <p class="card-sub">
+          Many bridge abilities scale directly off your entire crew&rsquo;s combined <strong>Attack</strong>, <strong>Defense</strong>, or <strong>Health</strong>. Always fill remaining below-deck slots with your highest-stat officers in the matching category:
+        </p>
+        <ul class="detail-list">
+          <li><strong>Stack Health Below Deck For:</strong> <strong>Benjamin Sisko</strong> (Armada mitigation), <strong>Beverly Crusher</strong> (Shield restore), <strong>Jadzia Dax</strong> (Solo Armada piercing), and <strong>Planetfall / Polaron</strong> crews.</li>
+          <li><strong>Stack Defense Below Deck For:</strong> <strong>Spock</strong> (Morale shield restore), <strong>Moreau / Chen / T&rsquo;Laan</strong> mitigation crews, and <strong>Six of Eleven</strong> (SHP strip).</li>
+          <li><strong>Stack Attack Below Deck For:</strong> <strong>Six of Eleven</strong> (Armada piercing), <strong>Khan / Lorca</strong> crit strikers, and PvP burst hulls.</li>
+        </ul>
+
+        <div class="bd-grid" id="belowDeckGrid"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <a class="footer-pill kofi" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener noreferrer">$5 G4&ndash;G7 Companion Pack (v2.0)</a>
+        <a class="footer-pill kofi" href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener noreferrer">Fuel the Warp Core on Ko-fi</a>
+        <a class="footer-pill" href="https://discord.gg/upHc2eefc" target="_blank" rel="noopener noreferrer">Discord Community</a>
+        <a class="footer-pill" href="https://deepspacemechanics.github.io/">All Free STFC Tools</a>
+        <a class="footer-pill" href="https://deepspacemechanics.github.io/stfc-ship-atlas/">1&#9733;&ndash;7&#9733; Ship Atlas</a>
+        <a class="footer-pill" href="https://deepspacemechanics.github.io/stfc-mining-atlas/">Galaxy Mining Atlas</a>
+        <a class="footer-pill" href="https://www.youtube.com/@DeepSpaceMechanics" target="_blank" rel="noopener noreferrer">YouTube Briefings</a>
+      </div>
+      <p class="disclaimer">
+        Deep Space Mechanics is an independent, unofficial fan project and is not affiliated with, endorsed, sponsored, or specifically approved by Scopely, Inc., CBS Studios Inc., or Paramount Pictures Corporation. Star Trek&trade; Fleet Command is &copy; 2026 Scopely. TM &amp; &copy; CBS Studios Inc. &copy; 2026 Paramount Pictures Corp. STAR TREK and related marks and logos are trademarks of CBS Studios Inc. All Rights Reserved.
+      </p>
+    </footer>
+  </div>
+
+  <script src="https://deepspacemechanics.github.io/assets/dsm-shared.js"></script>
+  <script>DSM.renderNav("dsmNavHost", "crews");</script>
+  <script>
+    var FALLBACK_CREWS = {"version": "1.1.0", "updated": "2026-12-14", "crews": [{"id": "pmc-hostiles", "name": "PMC — Standard Hostile Grinding", "category": "Hostile Grinding", "shipClass": "All Combat Hulls", "opsMin": 15, "badge": "Best All-Rounder", "metaBridge": "Christopher Pike (C) + Moreau + Chen", "f2pBridge": "Cadet Uhura (C) + Cadet McCoy + Chen (or Instructor Spock)", "swaps": [{"missing": "Christopher Pike", "replacement": "Cadet Uhura (C) or Jean-Luc Picard (C)", "note": "Cadet Uhura reduces hostile damage directly; Picard boosts Chen/Moreau officer triggers."}, {"missing": "Moreau", "replacement": "T'Laan (vs. Kinetic) or Cadet McCoy", "note": "Use T'Laan instead of Chen against Interceptor/Swarm kinetic weapons."}, {"missing": "Chen", "replacement": "T'Laan (Kinetic) or Tl'aq / Yuki", "note": "Chen reduces Energy weapon damage (Explorers/Battleships); T'Laan reduces Kinetic (Interceptors/Swarm)."}], "belowDeck": "Hugh Culber, Tom Paris, Mariner, Boimler (stack Defense/Health for survivability)", "stackStat": "Defense / Health", "bestShips": [{"name": "U.S.S. Saladin", "id": "uss-saladin"}, {"name": "U.S.S. Enterprise", "id": "uss-enterprise"}, {"name": "Augur", "id": "augur"}], "tip": "Swap Chen for T'Laan whenever grinding Swarm or heavy Kinetic Interceptors. Against Energy hostiles (Explorers/Battleships), Pike + Moreau + Chen hits the mitigation cap fast."}, {"id": "snw-triangle-hostiles", "name": "SNW Combat Triangle Hostile Crew", "category": "Hostile Grinding", "shipClass": "Explorer / Interceptor / Battleship", "opsMin": 28, "badge": "High-Level FKR & Freebooters", "metaBridge": "SNW Pike (C) + SNW Spock / Ortegas / Una + Hemmer (or Pelia)", "f2pBridge": "Christopher Pike (C) + Moreau + Chen (or T'Laan)", "swaps": [{"missing": "SNW Pike", "replacement": "Christopher Pike (C) or Jean-Luc Picard (C)", "note": "Standard Pike still multiplies the matching SNW triangle officer's mitigation bonus."}, {"missing": "SNW Spock / Ortegas / Una", "replacement": "Moreau + Chen / T'Laan", "note": "Match SNW Spock to Explorer (vs. Interceptor), SNW Ortegas to Interceptor (vs. Battleship), SNW Una to Battleship (vs. Explorer)."}, {"missing": "Hemmer / Pelia", "replacement": "Khan or Beverly Crusher", "note": "Adds crit scaling or hull-based shield regeneration when punching up 10+ levels."}], "belowDeck": "Hugh Culber, Chapel, Tendi, Rutherford (stack Health/Defense)", "stackStat": "Defense / Health", "bestShips": [{"name": "U.S.S. Enterprise", "id": "uss-enterprise"}, {"name": "D4 Class", "id": "d4-class"}, {"name": "U.S.S. Vengeance", "id": "uss-vengeance"}], "tip": "Match your ship class to the Combat Triangle (Explorer > Interceptor > Battleship > Explorer) so your SNW bridge officer's Apex/mitigation trigger fires at full strength."}, {"id": "janeway-emh-hostiles", "name": "Voyager / Delta & Isolytic Hostiles", "category": "Hostile Grinding", "shipClass": "Explorer / Specialty", "opsMin": 34, "badge": "Delta & High-Mitigation Hostiles", "metaBridge": "Kathryn Janeway (C) + The Doctor (EMH) + Torres (or Annika Seven)", "f2pBridge": "Christopher Pike (C) + Beverly Crusher + Chen", "swaps": [{"missing": "Kathryn Janeway", "replacement": "Jean-Luc Picard (C) or Christopher Pike (C)", "note": "Picard boosts officer triggers; Pike pairs well if using Moreau/Chen."}, {"missing": "The Doctor (EMH)", "replacement": "Beverly Crusher or T'Laan / Chen", "note": "Beverly restores shields based on crew Health every round."}, {"missing": "B'Elanna Torres", "replacement": "Khan or Lorca", "note": "Supplies Hull Breach or ramping crit damage to break high-armor targets."}], "belowDeck": "Tom Paris (essential crit reduction), Hugh Culber, Neelix", "stackStat": "Health / Attack", "bestShips": [{"name": "U.S.S. Voyager", "id": "uss-voyager"}, {"name": "U.S.S. Enterprise-A", "id": "uss-enterprise-a"}], "tip": "Always slot Tom Paris below deck when using Janeway + Doctor against Species 8472 or Hirogen hostiles to blunt enemy critical hits."}, {"id": "polaron-solo-squadrons-ep2", "name": "FKR Polaron Solo Squadrons (Episode 2)", "category": "Specialty Loops", "shipClass": "FKR & U.S.S. Vengeance Only", "opsMin": 51, "badge": "Ep 2 Zero Sum", "metaBridge": "Planetfall Una (C) + Planetfall M'Benga + Planetfall Ush'Yn", "f2pBridge": "Planetfall Kirk (C) + Planetfall Uhura + Planetfall Ush'Yn (Free BP Unlock)", "swaps": [{"missing": "Planetfall Una", "replacement": "Planetfall Kirk (C) or Jean-Luc Picard (C)", "note": "Una gives up to 1,000,000 Polaron Mitigation with synergy; slot Planetfall Ush'Yn below deck if using another captain."}, {"missing": "Planetfall M'Benga", "replacement": "Planetfall Scotty or Planetfall Uhura", "note": "Earn free M'Benga shards by upgrading Polaron Squadron Command (Levels 7, 16, 26, 33, 40 during Ep 2)."}, {"missing": "Planetfall Ush'Yn", "replacement": "Planetfall Ortegas or Beverly Crusher", "note": "Ush'Yn is a full free unlock at the final milestone of the Zero Sum Battle Pass."}], "belowDeck": "Planetfall Ush'Yn (up to +1.5M Polaron Mitigation), Tom Paris, Hugh Culber — NEVER slot Dajash Tolra, Chang, or Toli!", "stackStat": "Health", "bestShips": [{"name": "U.S.S. Enterprise-A", "id": "uss-enterprise-a"}, {"name": "U.S.S. Vengeance", "id": "uss-vengeance"}, {"name": "U.S.S. Enterprise-D", "id": "uss-enterprise-d"}], "tip": "CRITICAL WARNING: Polaron Solo Squadrons have 'Bane of the Enemy', which instantly destroys any ship carrying Dajash Tolra, Chang, or Toli on hit. Strip them off all 3 ships before launching!"}, {"id": "polaron-infusion-crew", "name": "Polaron & Infusion FKR Hostiles (Outbreak)", "category": "Specialty Loops", "shipClass": "FKR & U.S.S. Vengeance Only", "opsMin": 50, "badge": "Episode 1 & 2 Polaron", "metaBridge": "Planetfall Kirk (C) + Planetfall Ortegas + Planetfall Scotty (or Sam Kirk + PF Uhura)", "f2pBridge": "Pike (C) + Sam Kirk + Planetfall Uhura (or E-Picard + Garrett + PF Uhura for loot)", "swaps": [{"missing": "Planetfall Kirk", "replacement": "Christopher Pike (C) or TNG Picard (C) + Geordi/Troi/Riker", "note": "Pair TNG Geordi (vs. Klingon), Troi (vs. Romulan), or Riker (vs. Fed) with Planetfall Uhura."}, {"missing": "Planetfall Ortegas / Scotty", "replacement": "Sam Kirk + Planetfall Uhura (with Infusion Modulator)", "note": "Uhura supplies Infusion Capacitors on bridge or +100% to +500% Polaron Ions below deck."}, {"missing": "Planetfall Uhura", "replacement": "Beverly Crusher + Moreau (with Polaron Modulator)", "note": "Rely on Forbidden Tech Infusion Capacitors while sustaining shields."}], "belowDeck": "Planetfall Uhura (+100%–500% Polaron Ions if not on bridge), Tom Paris, Hugh Culber", "stackStat": "Health", "bestShips": [{"name": "U.S.S. Vengeance", "id": "uss-vengeance"}, {"name": "U.S.S. Enterprise-A", "id": "uss-enterprise-a"}, {"name": "U.S.S. Enterprise-D", "id": "uss-enterprise-d"}], "tip": "FKR warships and U.S.S. Vengeance only! Check your Capacitor conversion and Round-1 Hyperthermic Decay stacks in the Polaron & Infusion Calculator."}, {"id": "aggregation-dauntless-crew", "name": "Aggregation & U.S.S. Dauntless Crew", "category": "Specialty Loops", "shipClass": "Explorer / Dauntless", "opsMin": 45, "badge": "Hyperthermic Decay Counter", "metaBridge": "Jean-Luc Picard (C) + Beverly Crusher + Data (or Elnor / Hugh)", "f2pBridge": "Christopher Pike (C) + Moreau + Chen (or T'Laan)", "swaps": [{"missing": "Beverly Crusher", "replacement": "Moreau or Spock (with Kirk)", "note": "Sustains shields across multi-kill Seek & Destroy auto-grinds."}, {"missing": "Data / Elnor", "replacement": "Khan or Lorca", "note": "Shortens combat rounds so Hyperthermic Decay stacks less hull melt per fight."}, {"missing": "Jean-Luc Picard", "replacement": "Christopher Pike (C)", "note": "Reliable fallback captain for multi-target hostile chains."}], "belowDeck": "Tom Paris, Hugh Culber, Mariner, Chapel (stack Health)", "stackStat": "Health", "bestShips": [{"name": "NX-01-A Dauntless", "id": "nx-01-a-dauntless"}, {"name": "U.S.S. Relativity", "id": "uss-relativity"}], "tip": "Shorter fights mean fewer rounds of Hyperthermic Decay—stack high-damage bridge officers and check your net decay in the Aggregation & Dauntless Planner."}, {"id": "borg-talios-crew", "name": "Borg Probes & Vi'dar Talios Crew", "category": "Specialty Loops", "shipClass": "Interceptor / Vi'dar", "opsMin": 25, "badge": "Inert Nanoprobes Loop", "metaBridge": "7 of 11 (C) + 8 of 11 + 9 of 11 (or Picard / Beverly / Chen)", "f2pBridge": "Christopher Pike (C) + Moreau + T'Laan (or Cadet Uhura + Cadet McCoy + T'Laan)", "swaps": [{"missing": "7 / 8 / 9 of 11", "replacement": "Pike (C) + Moreau + T'Laan", "note": "Standard Borg probes deal heavy kinetic damage, making T'Laan a strong F2P substitute."}, {"missing": "Christopher Pike", "replacement": "Cadet Uhura (C) or Jean-Luc Picard (C)", "note": "Works cleanly for Ops 25–34 Vi'dar grinding before Talios unlocks."}, {"missing": "7 of 11 (Loot Bonus)", "replacement": "5 of 11 (C) + Pike + T'Laan", "note": "5 of 11 boosts Nanoprobe cargo loot per kill once your hull survives comfortably."}], "belowDeck": "Hugh Culber, Tom Paris, 10 of 11 (for cargo/warp)", "stackStat": "Defense / Attack", "bestShips": [{"name": "Vi'dar", "id": "vidar"}, {"name": "Vi'dar Talios", "id": "vidar-talios"}], "tip": "Once your Vi'dar or Talios easily survives a full cargo hold of Borg probes, swap 5 of 11 into the Captain seat to fill your cargo in half the kills."}, {"id": "swarm-franklin-crew", "name": "Swarm & Franklin-A Daily Crew", "category": "Specialty Loops", "shipClass": "Interceptor / Franklin", "opsMin": 17, "badge": "Frequency Modulators", "metaBridge": "Jaylah (C) + Pike + T'Laan (or Picard + Beverly + T'Laan)", "f2pBridge": "Christopher Pike (C) + Moreau + T'Laan (or Cadet Uhura + Cadet McCoy + T'Laan)", "swaps": [{"missing": "Jaylah", "replacement": "Christopher Pike (C) or Jean-Luc Picard (C)", "note": "Jaylah adds extra Swarm damage & loot; Pike/Picard supercharges T'Laan's kinetic mitigation."}, {"missing": "Christopher Pike", "replacement": "Cadet Uhura (C) or Kirk + Spock", "note": "Cadet Uhura + Cadet McCoy + T'Laan is the classic early-game Swarm survival trio."}, {"missing": "Beverly Crusher", "replacement": "Moreau", "note": "Lowers Swarm accuracy so T'Laan's mitigation holds through 50+ kills."}], "belowDeck": "Tom Paris, Hugh Culber, Boimler", "stackStat": "Defense", "bestShips": [{"name": "U.S.S. Franklin", "id": "uss-franklin"}, {"name": "U.S.S. Franklin-A", "id": "uss-franklin-a"}], "tip": "Never use Chen against Swarm—Swarm clusters fire Kinetic weapons, so T'Laan is mandatory."}, {"id": "sisko-miles-armada", "name": "Sisko Crit & Double-Shot Armada Crew", "category": "Armadas & Solo Armadas", "shipClass": "All Combat Hulls", "opsMin": 35, "badge": "Top Group & Solo Armada", "metaBridge": "Benjamin Sisko (C) + Miles O'Brien + Khan (or Six of Eleven)", "f2pBridge": "Kirk (C) + Spock + Khan (or Riker + Kirk + Spock)", "swaps": [{"missing": "Benjamin Sisko", "replacement": "William T. Riker (C) or Jean-Luc Picard (C)", "note": "Sisko stacks cumulative armada crit chance and mitigation; Riker scales cumulative weapon damage."}, {"missing": "Miles O'Brien", "replacement": "Lorca (Hull Breach) or Six of Eleven", "note": "Miles gives a chance to double weapon shots for 3 rounds; Lorca boosts everyone's crit damage via Hull Breach."}, {"missing": "Khan", "replacement": "Gorkon (Hull Breach) or Changeling Kira", "note": "Khan ramps crit chance every time the armada hits your ship."}], "belowDeck": "Tom Paris, Hugh Culber, Dajash Tolra (loot), Toli (mitigation strip)", "stackStat": "Health (for Sisko) / Attack", "bestShips": [{"name": "U.S.S. Enterprise", "id": "uss-enterprise"}, {"name": "U.S.S. Defiant", "id": "uss-defiant"}, {"name": "U.S.S. Vengeance", "id": "uss-vengeance"}], "tip": "Load your highest Health officers below deck when Sisko is Captain—his Captain Maneuver scales Armor, Shield Deflection, and Dodge directly off crew Health."}, {"id": "picard-bev-armada", "name": "Picard & Beverly Survivability Armada Crew", "category": "Armadas & Solo Armadas", "shipClass": "All Combat Hulls", "opsMin": 30, "badge": "High-Survivability Anchor", "metaBridge": "Jean-Luc Picard (C) + Beverly Crusher + Khan (or Lorca / Six of Eleven)", "f2pBridge": "Kirk (C) + Spock + Bones (or Khan)", "swaps": [{"missing": "Jean-Luc Picard", "replacement": "Kirk (C) or Benjamin Sisko (C)", "note": "Picard boosts Beverly's mitigation and crit damage; Kirk + Spock is the classic Morale shield-regen backup."}, {"missing": "Beverly Crusher", "replacement": "Spock (paired with Kirk)", "note": "Beverly restores shields via crew Health and boosts mitigation via crew Defense."}, {"missing": "Six of Eleven", "replacement": "Khan or Lorca", "note": "Six of Eleven pierces armada mitigation using Attack; Khan/Lorca works on every hull."}], "belowDeck": "Tom Paris, Hugh Culber, Mariner, Boimler (stack Health & Defense)", "stackStat": "Health & Defense", "bestShips": [{"name": "U.S.S. Enterprise", "id": "uss-enterprise"}, {"name": "Augur", "id": "augur"}, {"name": "U.S.S. Titan-A", "id": "uss-titan-a"}], "tip": "Ideal for your second or third ship in a Solo Armada fleet when you need that hull to survive all 30+ rounds without popping."}, {"id": "bashir-jadzia-solo", "name": "Bashir & Jadzia Solo Armada Striker", "category": "Armadas & Solo Armadas", "shipClass": "Interceptor / Battleship", "opsMin": 38, "badge": "Dominion & Borg Solo Armadas", "metaBridge": "Julian Bashir (C) + Jadzia Dax + Miles O'Brien (or Lorca / Khan)", "f2pBridge": "William T. Riker (C) + Khan + Lorca (or Georgiou)", "swaps": [{"missing": "Julian Bashir", "replacement": "Benjamin Sisko (C) or William T. Riker (C)", "note": "Bashir specializes in Solo Armada crit chance and crit damage."}, {"missing": "Jadzia Dax", "replacement": "Six of Eleven or Khan", "note": "Jadzia boosts piercing and weapon damage by crew Health against Solo Armadas."}, {"missing": "Miles O'Brien", "replacement": "Lorca or Changeling Kira", "note": "Lorca applies Hull Breach to amplify Bashir's critical hits across all three solo ships."}], "belowDeck": "Tom Paris, Hugh Culber, Toli (stack Health)", "stackStat": "Health", "bestShips": [{"name": "D4 Class", "id": "d4-class"}, {"name": "U.S.S. Defiant", "id": "uss-defiant"}, {"name": "Borg Cube", "id": "borg-cube"}], "tip": "In Solo Armadas, put Hull Breach (Lorca/Gorkon) and Burning (Georgiou/Nero) on your tankier ships so your Bashir + Jadzia striker deals maximum crit damage."}, {"id": "kirk-spock-morale", "name": "Kirk & Spock Classic Morale Crew", "category": "Armadas & Solo Armadas", "shipClass": "Explorer / Battleship / Interceptor", "opsMin": 22, "badge": "Accessible Rare/Epic Core", "metaBridge": "Kirk (C) + Spock + Khan (or Lorca / Georgiou)", "f2pBridge": "Kirk (C) + Spock + Bones (or Cadet Kirk + Spock + Bones)", "swaps": [{"missing": "Khan", "replacement": "Bones or Riker", "note": "Bones increases bridge Defense when hit, feeding Spock's shield regen."}, {"missing": "Spock", "replacement": "Beverly Crusher or Moreau", "note": "Spock requires Tier 3–4+ to scale his shield restoration effectively."}, {"missing": "Kirk", "replacement": "Marcus or Cadet Kirk (early game)", "note": "Kirk's Morale trigger keeps Spock's shield restore active almost every round."}], "belowDeck": "Stack Defense (for Spock's shield regen) + Tom Paris", "stackStat": "Defense", "bestShips": [{"name": "U.S.S. Enterprise", "id": "uss-enterprise"}, {"name": "U.S.S. Saladin", "id": "uss-saladin"}, {"name": "Bortas", "id": "bortas"}], "tip": "Spock restores shields based on total crew Defense—stack high-Defense officers below deck and avoid using this crew on ships that naturally lose shields early."}, {"id": "g1-g3-standard-mining", "name": "G1–G3 Ore, Gas & Crystal Mining", "category": "Mining & Utility", "shipClass": "Survey / Specialty", "opsMin": 5, "badge": "Match Captain to Node", "metaBridge": "T'Pring (Gas C) / Stonn (Ore C) / Barot (Crystal C) + the other two", "f2pBridge": "Same trio (Common/Uncommon/Rare officers) — add Cadet Scotty for warp reach", "swaps": [{"missing": "T'Pring", "replacement": "K'Bisch or Helvia", "note": "T'Pring boosts Gas speed and Protected Cargo; swap Captain to Stonn for Ore or Barot for Crystal."}, {"missing": "Barot", "replacement": "Helvia or Domitia", "note": "Use Barot as Captain on Crystal nodes and Stonn as Captain on Ore nodes."}, {"missing": "Warp Range Shortfall", "replacement": "Cadet Scotty (C) or Grush (C)", "note": "Adds +5 to +10 warp range to reach deeper G3 systems before upgrading warp drives."}], "belowDeck": "Dupont (Protected Cargo), Tuvok (Protected Cargo), 10 of 11", "stackStat": "Any (Utility)", "bestShips": [{"name": "U.S.S. Antares", "id": "uss-antares"}, {"name": "K'Vort", "id": "kvort"}, {"name": "Valkis", "id": "valkis"}], "tip": "Always put the matching resource specialist in the Captain chair (T'Pring for Gas, Stonn for Ore, Barot for Crystal) to activate their Captain Maneuver."}, {"id": "g4-g7-unimatrix-mining", "name": "G4–G7 Surveyor & Thermian Mining", "category": "Mining & Utility", "shipClass": "Survey / Specialty", "opsMin": 40, "badge": "Deep Space & Sigma", "metaBridge": "3 of 11 (C) + 4 of 11 + 11 of 11 (Unimatrix Twelve)", "f2pBridge": "T'Pring / Stonn / Barot (matched to node) + Joaquin (Protected Cargo)", "swaps": [{"missing": "3 of 11", "replacement": "T'Pring (Gas C) / Stonn (Ore C) / Barot (Crystal C)", "note": "Unimatrix Twelve gives huge all-around mining speed + protected cargo, while T'Pring/Stonn/Barot is the classic F2P fallback."}, {"missing": "4 of 11 / 11 of 11", "replacement": "Joaquin + 1 of 11", "note": "Boosts Protected Cargo so overnight G4–G7 miners stay safe from OPC hits."}, {"missing": "Warp Range Shortfall", "replacement": "Grush (C) or Ghrush (C)", "note": "Adds +10 warp range to reach deeper G5/G6 systems."}], "belowDeck": "Dupont, Tuvok, 10 of 11", "stackStat": "Any (Utility)", "bestShips": [{"name": "U.S.S. Hydra", "id": "uss-hydra"}, {"name": "Nova", "id": "nova"}, {"name": "Selkie", "id": "selkie"}, {"name": "Aphelion", "id": "aphelion"}], "tip": "Pair this setup with the Galaxy Mining Atlas (Tool #8) to check exact warp thresholds and reset timers before going OPC."}, {"id": "latinum-feesha-mining", "name": "Raw & Concentrated Latinum Crew", "category": "Mining & Utility", "shipClass": "Survey / Specialty", "opsMin": 23, "badge": "D'Vor & Feesha Loop", "metaBridge": "Arrock (C) + Quark + 10 of 11 (Max Speed)", "f2pBridge": "Quark (C) + T'Pring + 1 of 11 (or Joaquin (C) + T'Pring + 1 of 11)", "swaps": [{"missing": "Arrock", "replacement": "Quark (C) or Joaquin (C)", "note": "Arrock gives the fastest C-Lat mining speed; Quark/Joaquin maximizes Protected Cargo for AFK runs."}, {"missing": "10 of 11", "replacement": "Rom, Cath, or T'Pring", "note": "Keep Ferengi synergy active or slot T'Pring for extra Protected Cargo."}, {"missing": "Warning — Avoid Fess", "replacement": "Keep Fess OFF the bridge", "note": "Fess reduces Protected Cargo and exposes your Feesha to OPC hunters."}], "belowDeck": "Dupont, Tuvok", "stackStat": "Any (Utility)", "bestShips": [{"name": "D'Vor Feesha", "id": "dvor-feesha"}, {"name": "Ferengi D'Vor", "id": "dvor"}], "tip": "Plug your exact mining rate and protected cargo into the Concentrated Latinum Planner for precise OPC reset timers up to Tarna."}, {"id": "pvp-strike-team", "name": "PvP & Base / Node Clearing Strike Crew", "category": "PvP & Station Defense", "shipClass": "Interceptor / Battleship / Explorer", "opsMin": 30, "badge": "Arena, TC & PvP", "metaBridge": "Strike Team / Gorkon (C) + Kerla + Honorguard Worf (or Harrison / Lorca)", "f2pBridge": "Kirk (C) + Spock + Khan (or Marcus / Kang / Charvanek triangle)", "swaps": [{"missing": "Strike Team Officers", "replacement": "Gorkon (C) + Kerla + Khan (or Lorca)", "note": "Inflicts early Hull Breach so crits bypass enemy mitigation quickly."}, {"missing": "Honorguard Worf", "replacement": "Harrison (shield bypass) or Khan (crit ramp)", "note": "Harrison strips enemy shields on Round 1 for fast 2-round kills."}, {"missing": "Gorkon", "replacement": "Lorca (C) or Kirk (C) + Spock + Khan", "note": "Lorca reduces enemy damage while Hull Breach is active."}], "belowDeck": "Tom Paris, Hugh Culber, Mariner, Boimler (stack Attack/Health)", "stackStat": "Attack / Health", "bestShips": [{"name": "U.S.S. Saladin", "id": "uss-saladin"}, {"name": "D4 Class", "id": "d4-class"}, {"name": "Augur", "id": "augur"}], "tip": "In PvP and Territory Capture defense, short 2–3 round burst damage (Hull Breach + Crit + Shield Bypass) outperforms slow sustain crews."}], "officerSwaps": [{"officer": "Christopher Pike (Epic)", "role": "Multiplies officer combat abilities on the bridge (PMC / PMT core).", "sub1": "Cadet Uhura (C) + Cadet McCoy + Chen / T'Laan", "sub2": "Jean-Luc Picard (C) + Moreau + Chen / T'Laan", "note": "Cadet Uhura + Cadet McCoy + Chen/T'Laan is the gold-standard F2P hostile crew until you unlock Pike or Picard."}, {"officer": "Planetfall Una (Epic — Ep 2)", "role": "Adds up to 1,000,000 base Polaron Mitigation & Infusion Capacitors vs. FKR Solo Squadrons.", "sub1": "Planetfall Kirk (C) + Planetfall Uhura + Planetfall Ush'Yn (Free BP)", "sub2": "Jean-Luc Picard (C) + Planetfall M'Benga + Planetfall Ush'Yn (Below Deck)", "note": "Unlock Planetfall Ush'Yn for free at the end of the Zero Sum Battle Pass and earn Planetfall M'Benga shards by upgrading Polaron Squadron Command. Never seat Tolra, Chang, or Toli vs. Squadrons."}, {"officer": "Planetfall Kirk (Epic — Ep 1)", "role": "Adds up to 150,000 Infusion Capacitors on FKR ships & U.S.S. Vengeance vs. FKR Hostiles.", "sub1": "Christopher Pike (C) + Sam Kirk + Planetfall Uhura", "sub2": "TNG Picard (C) + TNG Geordi / Troi / Riker + Planetfall Uhura", "note": "Equip the Infusion Modulator Forbidden Tech and pair with Planetfall Uhura (or E-Picard + Garrett + PF Uhura for loot)."}, {"officer": "Benjamin Sisko (Epic)", "role": "Cumulative armada crit chance + mitigation scaled from crew Health.", "sub1": "William T. Riker (C) + Khan + Lorca (or Six of Eleven)", "sub2": "Jean-Luc Picard (C) + Beverly Crusher + Khan", "note": "Riker gives cumulative armada weapon damage, while Picard + Beverly keeps your hull alive across 30 rounds."}, {"officer": "Jean-Luc Picard (Epic)", "role": "Increases effectiveness of all combat-triggered officer abilities + crit damage.", "sub1": "Christopher Pike (C) (for hostiles) or Kirk (C) (for armadas)", "sub2": "Benjamin Sisko (C) (for armadas)", "note": "Use Pike for normal hostiles and Kirk + Spock for armadas when Picard is locked."}, {"officer": "Beverly Crusher (Epic)", "role": "Restores shields via crew Health and boosts mitigation via crew Defense.", "sub1": "Spock (paired with Kirk as Captain)", "sub2": "Moreau (paired with Pike + Chen/T'Laan)", "note": "Kirk + Spock provides reliable Morale shield regen on Explorers, Battleships, and Interceptors."}, {"officer": "Kathryn Janeway (Epic)", "role": "Isolytic & Delta Quadrant hostile mitigation / shield sustain.", "sub1": "Christopher Pike (C) + Moreau + Chen (or T'Laan)", "sub2": "Jean-Luc Picard (C) + Beverly Crusher + Chen", "note": "Pair with Tom Paris below deck to reduce incoming critical damage from Delta/Species 8472 hostiles."}, {"officer": "Miles O'Brien (Epic)", "role": "Chance to double weapon shots every round against armadas.", "sub1": "Lorca (inflicts Hull Breach so your whole alliance crits harder)", "sub2": "Six of Eleven (pierces armada mitigation by Attack) or Khan", "note": "In group armadas, bringing Hull Breach (Lorca or Gorkon) often adds more total alliance damage than a personal buff."}, {"officer": "Julian Bashir & Jadzia Dax (Epics)", "role": "Solo Armada critical hit chance, crit damage, and Health-scaled piercing.", "sub1": "Benjamin Sisko (C) + Khan + Lorca", "sub2": "William T. Riker (C) + Kirk + Spock", "note": "Works cleanly across Borg, Dominion, and Cardassian Solo Armadas without needing DS9 Epics."}, {"officer": "3 of 11 / Unimatrix Twelve (Epics)", "role": "All-purpose G4–G7 mining speed + Protected Cargo scaling.", "sub1": "T'Pring (Gas C) / Stonn (Ore C) / Barot (Crystal C) + the other two", "sub2": "Joaquin (C) + T'Pring + 1 of 11 (for maximum Protected Cargo)", "note": "Matching T'Pring, Stonn, or Barot to the specific resource node gives huge F2P mining speed at zero Epic cost."}, {"officer": "Arrock (Epic)", "role": "Maximum Raw & Concentrated Latinum mining speed on D'Vor / Feesha.", "sub1": "Quark (C) + T'Pring + 1 of 11", "sub2": "Joaquin (C) + T'Pring + 1 of 11", "note": "Quark and Joaquin protect more Latinum cargo so you don't get hit Over Protected Cargo (OPC). Keep Fess off the bridge."}], "belowDeck": [{"officer": "Tom Paris", "tier": "Tier 1+", "effect": "Reduces opponent Critical Hit Damage in combat.", "bestFor": "Almost every hostile, Voyager/Delta, and armada crew—essential when your bridge lacks mitigation."}, {"officer": "Hugh Culber", "tier": "Tier 1+", "effect": "Increases Critical Hit Chance at the start of combat.", "bestFor": "Hostile grinding, Solo Armadas, and PvP hulls to shorten fights by 1–2 rounds."}, {"officer": "Planetfall Ush'Yn (Ep 2)", "tier": "Tier 1+ (Free BP)", "effect": "Increases base Polaron Mitigation on FKR ships & Vengeance vs. all FKR Squadrons (+250K to +1.5M).", "bestFor": "Episode 2 FKR Polaron Solo Squadrons when another officer holds the bridge."}, {"officer": "Planetfall Uhura (Ep 1)", "tier": "Tier 1+", "effect": "Increases Polaron Ions gained from Polaron FKR Hostiles (+100% to +500%).", "bestFor": "Farming Polaron FKR hostiles faster once your ship survives without her on the bridge."}, {"officer": "Mariner & Boimler", "tier": "Tier 1+", "effect": "Increases base weapon damage / critical damage against hostiles & armadas.", "bestFor": "High-tier ships with 3+ below-deck slots (Enterprise, Augur, Vengeance, G5 hulls)."}, {"officer": "Tendi & Rutherford", "tier": "Tier 1+", "effect": "Restores hull health / boosts shield mitigation during combat.", "bestFor": "Longer grinding sessions (Freebooters, Aggregation, Polaron) to reduce repair costs."}, {"officer": "Dajash Tolra & Toli", "tier": "Tier 1+ (No Squadrons!)", "effect": "Dajash boosts Armada loot; Toli strips Armada mitigation cumulatively.", "bestFor": "Standard Group & Solo Armadas ONLY. WARNING: Never use against FKR Polaron Solo Squadrons (triggers instant ship destruction!)."}, {"officer": "Tuvok & Dupont", "tier": "Tier 1+", "effect": "Increases Protected Cargo capacity on survey ships.", "bestFor": "Overnight G3–G7 mining, Territory Isogen, and Transogen runs."}]};
+    var allCrews = FALLBACK_CREWS.crews;
+    var allSwaps = FALLBACK_CREWS.officerSwaps;
+    var allBelowDeck = FALLBACK_CREWS.belowDeck;
+    var activePreset = "all";
+
+    function getCurrentOps() {
+      if (window.DSM && typeof window.DSM.getOps === "function") {
+        return Number(window.DSM.getOps()) || 51;
+      }
+      return 51;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderCrewGrid() {
+      var grid = document.getElementById("crewGrid");
+      var shipClass = document.getElementById("shipClassFilter").value;
+      var missingQ = document.getElementById("missingOfficerInput").value.trim().toLowerCase();
+      var searchQ = document.getElementById("searchCrewInput").value.trim().toLowerCase();
+      var opsOnly = document.getElementById("opsOnlyToggle").checked;
+      var ops = getCurrentOps();
+
+      var filtered = allCrews.filter(function (c) {
+        if (activePreset !== "all" && c.category !== activePreset) return false;
+        if (opsOnly && ops < c.opsMin) return false;
+
+        if (shipClass !== "all") {
+          var sc = c.shipClass.toLowerCase();
+          if (sc.indexOf("all") === -1 && sc.indexOf("fkr") === -1 && sc.indexOf(shipClass.toLowerCase()) === -1) return false;
+        }
+
+        if (missingQ) {
+          var swapHay = (c.metaBridge + " " + c.swaps.map(function (s) { return s.missing + " " + s.replacement; }).join(" ")).toLowerCase();
+          if (swapHay.indexOf(missingQ) === -1) return false;
+        }
+
+        if (searchQ) {
+          var fullHay = [
+            c.name,
+            c.category,
+            c.shipClass,
+            c.metaBridge,
+            c.f2pBridge,
+            c.belowDeck,
+            c.tip,
+            c.bestShips.map(function (s) { return s.name; }).join(" ")
+          ].join(" ").toLowerCase();
+          if (fullHay.indexOf(searchQ) === -1) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("crewCounter").textContent =
+        "Showing " + filtered.length + " of " + allCrews.length + " crew setups (Ops " + ops + ")";
+
+      if (filtered.length === 0) {
+        grid.innerHTML =
+          '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-secondary);">' +
+          'No crew setups match your filters. Try switching to <strong>All Crews</strong> or clearing the search box.' +
+          "</div>";
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (c) {
+        var shipsHtml = c.bestShips.map(function (s) {
+          return (
+            '<a class="ship-chip" href="https://deepspacemechanics.github.io/stfc-ship-atlas/#ship=' +
+            encodeURIComponent(s.id) + '">' + escapeHtml(s.name) + " \u2197</a>"
+          );
+        }).join("");
+
+        var swapsHtml = c.swaps.map(function (sw) {
+          return (
+            "<li><strong>Missing " + escapeHtml(sw.missing) + ":</strong> Use <strong>" +
+            escapeHtml(sw.replacement) + "</strong> &mdash; " + escapeHtml(sw.note) + "</li>"
+          );
+        }).join("");
+
+        var openAttr = missingQ ? " open" : "";
+        var tipClass = c.tip.indexOf("CRITICAL WARNING") !== -1 ? "tip-box warn" : "tip-box";
+
+        return (
+          '<article class="crew-card">' +
+            "<div>" +
+              '<div class="crew-top">' +
+                '<span class="cat-pill">' + escapeHtml(c.category) + " &bull; Ops " + c.opsMin + "+</span>" +
+                '<span class="badge-pill">' + escapeHtml(c.badge) + "</span>" +
+              "</div>" +
+              "<h3>" + escapeHtml(c.name) + "</h3>" +
+              '<div class="crew-meta">' + escapeHtml(c.shipClass) + " &bull; Stack <strong>" + escapeHtml(c.stackStat) + "</strong> Below Deck</div>" +
+              '<div class="bridge-box meta">' +
+                '<div class="bridge-label">Meta Bridge Setup</div>' +
+                '<div class="bridge-line">' + escapeHtml(c.metaBridge) + "</div>" +
+              "</div>" +
+              '<div class="bridge-box f2p">' +
+                '<div class="bridge-label">F2P / Budget Substitute</div>' +
+                '<div class="bridge-line">' + escapeHtml(c.f2pBridge) + "</div>" +
+              "</div>" +
+              '<details class="swap-details"' + openAttr + ">" +
+                "<summary>&#9662; Missing an Officer? View 1-for-1 Swaps (" + c.swaps.length + ")</summary>" +
+                '<ul class="swap-list">' + swapsHtml + "</ul>" +
+              "</details>" +
+              '<ul class="detail-list">' +
+                "<li><strong>Below Deck:</strong> " + escapeHtml(c.belowDeck) + "</li>" +
+              "</ul>" +
+              '<div class="ship-chips">' + shipsHtml + "</div>" +
+              '<div class="' + tipClass + '">' + escapeHtml(c.tip) + "</div>" +
+            "</div>" +
+            '<div class="card-actions">' +
+              '<a class="mini-link" href="https://deepspacemechanics.github.io/stfc-ship-atlas/">Inspect Hulls in Atlas \u2192</a>' +
+              '<button type="button" class="dsm-discord-btn" onclick="copyCrewDiscord(\'' + escapeHtml(c.id) + '\')">Copy Crew for Discord</button>' +
+            "</div>" +
+          "</article>"
+        );
+      }).join("");
+    }
+
+    function copyCrewDiscord(crewId) {
+      var c = allCrews.find(function (item) { return item.id === crewId; });
+      if (!c) return;
+      var msg =
+        "**STFC Crew Setup — " + c.name + "**\n" +
+        "\u2022 **Meta Bridge:** " + c.metaBridge + "\n" +
+        "\u2022 **F2P Substitute:** " + c.f2pBridge + "\n" +
+        "\u2022 **Below Deck:** " + c.belowDeck + " (Stack " + c.stackStat + ")\n" +
+        "\u2022 **Mobile Crew & Substitute Finder:** https://deepspacemechanics.github.io/stfc-crew-finder/";
+      if (window.DSM && typeof window.DSM.copyForDiscord === "function") {
+        window.DSM.copyForDiscord(msg);
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(msg);
+      }
+    }
+
+    function initMissingSelector() {
+      var sel = document.getElementById("missingSelect");
+      sel.innerHTML = allSwaps.map(function (s, idx) {
+        return '<option value="' + idx + '">' + escapeHtml(s.officer) + "</option>";
+      }).join("");
+      sel.addEventListener("change", renderMissingResult);
+      renderMissingResult();
+    }
+
+    function renderMissingResult() {
+      var idx = Number(document.getElementById("missingSelect").value) || 0;
+      var item = allSwaps[idx];
+      if (!item) return;
+      document.getElementById("missingResultBox").innerHTML =
+        '<div class="swap-result-card">' +
+          "<h3>Missing: " + escapeHtml(item.officer) + "</h3>" +
+          '<ul class="detail-list" style="margin-top:8px;">' +
+            "<li><strong>Bridge Role:</strong> " + escapeHtml(item.role) + "</li>" +
+            "<li><strong>#1 Substitute Setup:</strong> " + escapeHtml(item.sub1) + "</li>" +
+            "<li><strong>#2 Alternative Setup:</strong> " + escapeHtml(item.sub2) + "</li>" +
+          "</ul>" +
+          '<div class="tip-box" style="margin-bottom:0;">' + escapeHtml(item.note) + "</div>" +
+        "</div>";
+    }
+
+    function copySwapDiscord() {
+      var idx = Number(document.getElementById("missingSelect").value) || 0;
+      var item = allSwaps[idx];
+      if (!item) return;
+      var msg =
+        "**STFC Officer Substitute — Missing " + item.officer + "**\n" +
+        "\u2022 **#1 Substitute:** " + item.sub1 + "\n" +
+        "\u2022 **#2 Alternative:** " + item.sub2 + "\n" +
+        "\u2022 **Tip:** " + item.note + "\n" +
+        "\u2022 **Mobile Crew Finder:** https://deepspacemechanics.github.io/stfc-crew-finder/";
+      if (window.DSM && typeof window.DSM.copyForDiscord === "function") {
+        window.DSM.copyForDiscord(msg);
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(msg);
+      }
+    }
+
+    function renderBelowDeckGrid() {
+      var grid = document.getElementById("belowDeckGrid");
+      grid.innerHTML = allBelowDeck.map(function (b) {
+        return (
+          '<div class="bd-item">' +
+            '<div class="bd-head">' +
+              "<strong>" + escapeHtml(b.officer) + "</strong>" +
+              '<span class="bd-tier">' + escapeHtml(b.tier) + "</span>" +
+            "</div>" +
+            '<p style="font-size:0.86rem;color:var(--text-primary);margin-bottom:6px;">' + escapeHtml(b.effect) + "</p>" +
+            '<p style="font-size:0.82rem;color:var(--text-secondary);"><strong>Best For:</strong> ' + escapeHtml(b.bestFor) + "</p>" +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+        document.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.remove("active"); });
+        btn.classList.add("active");
+        document.getElementById(btn.getAttribute("data-tab")).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".preset-pill").forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        document.querySelectorAll(".preset-pill").forEach(function (p) { p.classList.remove("active"); });
+        pill.classList.add("active");
+        activePreset = pill.getAttribute("data-preset");
+        renderCrewGrid();
+      });
+    });
+
+    ["shipClassFilter", "missingOfficerInput", "searchCrewInput", "opsOnlyToggle"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", renderCrewGrid);
+      document.getElementById(id).addEventListener("change", renderCrewGrid);
+    });
+
+    window.addEventListener("dsm:ops-changed", renderCrewGrid);
+
+    fetch("crews.json")
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (data && Array.isArray(data.crews)) {
+          allCrews = data.crews;
+          if (Array.isArray(data.officerSwaps)) allSwaps = data.officerSwaps;
+          if (Array.isArray(data.belowDeck)) allBelowDeck = data.belowDeck;
+          renderCrewGrid();
+          initMissingSelector();
+          renderBelowDeckGrid();
+        }
+      })
+      .catch(function () {});
+
+    renderCrewGrid();
+    initMissingSelector();
+    renderBelowDeckGrid();
+  </script>
+  <script data-goatcounter="https://deepspacemechanics.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
