@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "updated": "2026-12-14",
+  "version": "1.2.0",
+  "updated": "2026-12-15",
   "crews": [
     {
       "id": "pmc-hostiles",
@@ -8,7 +8,8 @@
       "category": "Hostile Grinding",
       "shipClass": "All Combat Hulls",
       "opsMin": 15,
-      "badge": "Best All-Rounder",
+      "opsMax": 49,
+      "badge": "Best Early–Mid All-Rounder",
       "metaBridge": "Christopher Pike (C) + Moreau + Chen",
       "f2pBridge": "Cadet Uhura (C) + Cadet McCoy + Chen (or Instructor Spock)",
       "swaps": [
@@ -44,7 +45,7 @@
           "id": "augur"
         }
       ],
-      "tip": "Swap Chen for T'Laan whenever grinding Swarm or heavy Kinetic Interceptors. Against Energy hostiles (Explorers/Battleships), Pike + Moreau + Chen hits the mitigation cap fast."
+      "tip": "Workhorse crew from Ops 15–49. Swap Chen for T'Laan against Kinetic Interceptors. At Ops 50+ (G5+), transition to SNW Triangle, Janeway/EMH, or specialty crews for high-level hostiles."
     },
     {
       "id": "snw-triangle-hostiles",
@@ -52,6 +53,7 @@
       "category": "Hostile Grinding",
       "shipClass": "Explorer / Interceptor / Battleship",
       "opsMin": 28,
+      "opsMax": null,
       "badge": "High-Level FKR & Freebooters",
       "metaBridge": "SNW Pike (C) + SNW Spock / Ortegas / Una + Hemmer (or Pelia)",
       "f2pBridge": "Christopher Pike (C) + Moreau + Chen (or T'Laan)",
@@ -96,6 +98,7 @@
       "category": "Hostile Grinding",
       "shipClass": "Explorer / Specialty",
       "opsMin": 34,
+      "opsMax": null,
       "badge": "Delta & High-Mitigation Hostiles",
       "metaBridge": "Kathryn Janeway (C) + The Doctor (EMH) + Torres (or Annika Seven)",
       "f2pBridge": "Christopher Pike (C) + Beverly Crusher + Chen",
@@ -136,6 +139,7 @@
       "category": "Specialty Loops",
       "shipClass": "FKR & U.S.S. Vengeance Only",
       "opsMin": 51,
+      "opsMax": null,
       "badge": "Ep 2 Zero Sum",
       "metaBridge": "Planetfall Una (C) + Planetfall M'Benga + Planetfall Ush'Yn",
       "f2pBridge": "Planetfall Kirk (C) + Planetfall Uhura + Planetfall Ush'Yn (Free BP Unlock)",
@@ -180,6 +184,7 @@
       "category": "Specialty Loops",
       "shipClass": "FKR & U.S.S. Vengeance Only",
       "opsMin": 50,
+      "opsMax": null,
       "badge": "Episode 1 & 2 Polaron",
       "metaBridge": "Planetfall Kirk (C) + Planetfall Ortegas + Planetfall Scotty (or Sam Kirk + PF Uhura)",
       "f2pBridge": "Pike (C) + Sam Kirk + Planetfall Uhura (or E-Picard + Garrett + PF Uhura for loot)",
@@ -224,8 +229,9 @@
       "category": "Specialty Loops",
       "shipClass": "Explorer / Dauntless",
       "opsMin": 45,
+      "opsMax": null,
       "badge": "Hyperthermic Decay Counter",
-      "metaBridge": "Jean-Luc Picard (C) + Beverly Crusher + Data (or Elnor / Hugh)",
+      "metaBridge": "Jean-Luc Picard (C) + Beverly Crusher + Ent-E Data (or Khan / Lorca)",
       "f2pBridge": "Christopher Pike (C) + Moreau + Chen (or T'Laan)",
       "swaps": [
         {
@@ -234,7 +240,7 @@
           "note": "Sustains shields across multi-kill Seek & Destroy auto-grinds."
         },
         {
-          "missing": "Data / Elnor",
+          "missing": "Ent-E Data",
           "replacement": "Khan or Lorca",
           "note": "Shortens combat rounds so Hyperthermic Decay stacks less hull melt per fight."
         },
@@ -264,6 +270,7 @@
       "category": "Specialty Loops",
       "shipClass": "Interceptor / Vi'dar",
       "opsMin": 25,
+      "opsMax": null,
       "badge": "Inert Nanoprobes Loop",
       "metaBridge": "7 of 11 (C) + 8 of 11 + 9 of 11 (or Picard / Beverly / Chen)",
       "f2pBridge": "Christopher Pike (C) + Moreau + T'Laan (or Cadet Uhura + Cadet McCoy + T'Laan)",
@@ -304,7 +311,8 @@
       "category": "Specialty Loops",
       "shipClass": "Interceptor / Franklin",
       "opsMin": 17,
-      "badge": "Frequency Modulators",
+      "opsMax": 42,
+      "badge": "Early–Mid Only (Retired via Freebooters)",
       "metaBridge": "Jaylah (C) + Pike + T'Laan (or Picard + Beverly + T'Laan)",
       "f2pBridge": "Christopher Pike (C) + Moreau + T'Laan (or Cadet Uhura + Cadet McCoy + T'Laan)",
       "swaps": [
@@ -336,7 +344,7 @@
           "id": "uss-franklin-a"
         }
       ],
-      "tip": "Never use Chen against Swarm—Swarm clusters fire Kinetic weapons, so T'Laan is mandatory."
+      "tip": "Relevant for Ops 17–42 only. Never use Chen against Swarm (Kinetic weapons require T'Laan). Once you unlock Ex-Borg Freebooter research (Ops 38–42), Freebooters auto-complete Swarm dailies and you can retire manual Swarm grinding."
     },
     {
       "id": "sisko-miles-armada",
@@ -344,6 +352,7 @@
       "category": "Armadas & Solo Armadas",
       "shipClass": "All Combat Hulls",
       "opsMin": 35,
+      "opsMax": null,
       "badge": "Top Group & Solo Armada",
       "metaBridge": "Benjamin Sisko (C) + Miles O'Brien + Khan (or Six of Eleven)",
       "f2pBridge": "Kirk (C) + Spock + Khan (or Riker + Kirk + Spock)",
@@ -388,6 +397,7 @@
       "category": "Armadas & Solo Armadas",
       "shipClass": "All Combat Hulls",
       "opsMin": 30,
+      "opsMax": null,
       "badge": "High-Survivability Anchor",
       "metaBridge": "Jean-Luc Picard (C) + Beverly Crusher + Khan (or Lorca / Six of Eleven)",
       "f2pBridge": "Kirk (C) + Spock + Bones (or Khan)",
@@ -432,6 +442,7 @@
       "category": "Armadas & Solo Armadas",
       "shipClass": "Interceptor / Battleship",
       "opsMin": 38,
+      "opsMax": null,
       "badge": "Dominion & Borg Solo Armadas",
       "metaBridge": "Julian Bashir (C) + Jadzia Dax + Miles O'Brien (or Lorca / Khan)",
       "f2pBridge": "William T. Riker (C) + Khan + Lorca (or Georgiou)",
@@ -476,7 +487,8 @@
       "category": "Armadas & Solo Armadas",
       "shipClass": "Explorer / Battleship / Interceptor",
       "opsMin": 22,
-      "badge": "Accessible Rare/Epic Core",
+      "opsMax": 45,
+      "badge": "Early–Mid Rare/Epic Core",
       "metaBridge": "Kirk (C) + Spock + Khan (or Lorca / Georgiou)",
       "f2pBridge": "Kirk (C) + Spock + Bones (or Cadet Kirk + Spock + Bones)",
       "swaps": [
@@ -512,7 +524,7 @@
           "id": "bortas"
         }
       ],
-      "tip": "Spock restores shields based on total crew Defense—stack high-Defense officers below deck and avoid using this crew on ships that naturally lose shields early."
+      "tip": "Strong budget armada crew from Ops 22–45. Spock restores shields based on total crew Defense—stack high-Defense officers below deck. At Ops 46+, Sisko/Miles and Picard/Beverly outscale it."
     },
     {
       "id": "g1-g3-standard-mining",
@@ -520,7 +532,8 @@
       "category": "Mining & Utility",
       "shipClass": "Survey / Specialty",
       "opsMin": 5,
-      "badge": "Match Captain to Node",
+      "opsMax": 39,
+      "badge": "Early–Mid (Match Captain to Node)",
       "metaBridge": "T'Pring (Gas C) / Stonn (Ore C) / Barot (Crystal C) + the other two",
       "f2pBridge": "Same trio (Common/Uncommon/Rare officers) — add Cadet Scotty for warp reach",
       "swaps": [
@@ -556,7 +569,7 @@
           "id": "valkis"
         }
       ],
-      "tip": "Always put the matching resource specialist in the Captain chair (T'Pring for Gas, Stonn for Ore, Barot for Crystal) to activate their Captain Maneuver."
+      "tip": "Core mining setup for Ops 5–39. Always put the matching resource specialist in the Captain chair (T'Pring for Gas, Stonn for Ore, Barot for Crystal). At Ops 40+, move to G4–G7 surveyors & Unimatrix Twelve."
     },
     {
       "id": "g4-g7-unimatrix-mining",
@@ -564,6 +577,7 @@
       "category": "Mining & Utility",
       "shipClass": "Survey / Specialty",
       "opsMin": 40,
+      "opsMax": null,
       "badge": "Deep Space & Sigma",
       "metaBridge": "3 of 11 (C) + 4 of 11 + 11 of 11 (Unimatrix Twelve)",
       "f2pBridge": "T'Pring / Stonn / Barot (matched to node) + Joaquin (Protected Cargo)",
@@ -612,6 +626,7 @@
       "category": "Mining & Utility",
       "shipClass": "Survey / Specialty",
       "opsMin": 23,
+      "opsMax": null,
       "badge": "D'Vor & Feesha Loop",
       "metaBridge": "Arrock (C) + Quark + 10 of 11 (Max Speed)",
       "f2pBridge": "Quark (C) + T'Pring + 1 of 11 (or Joaquin (C) + T'Pring + 1 of 11)",
@@ -652,6 +667,7 @@
       "category": "PvP & Station Defense",
       "shipClass": "Interceptor / Battleship / Explorer",
       "opsMin": 30,
+      "opsMax": null,
       "badge": "Arena, TC & PvP",
       "metaBridge": "Strike Team / Gorkon (C) + Kerla + Honorguard Worf (or Harrison / Lorca)",
       "f2pBridge": "Kirk (C) + Spock + Khan (or Marcus / Kang / Charvanek triangle)",
